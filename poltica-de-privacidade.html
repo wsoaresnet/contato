@@ -53,6 +53,17 @@
             color: var(--cor-destaque);
             font-weight: 600;
         }
+        /* desktop fluido: ocupa toda a largura, texto em duas colunas */
+        @media (min-width: 992px) {
+            .container { max-width: none; padding-inline: clamp(16px, 4vw, 96px); }
+            .termos-container { max-width: none; }
+        }
+        @media (min-width: 1200px) {
+            .termos-container { column-count: 2; column-gap: 64px; }
+            .termos-container > header, .termos-container > .alert { column-span: all; }
+            .termos-container h2, .termos-container h3, .termos-container h4, .termos-container .section-header { break-after: avoid; }
+            .termos-container li, .termos-container p { break-inside: avoid; }
+        }
     </style>
 </head>
 <body>

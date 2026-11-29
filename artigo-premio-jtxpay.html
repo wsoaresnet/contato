@@ -85,10 +85,10 @@
     }
   </style>
   <link rel="stylesheet" href="css/site.css">
-  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/pages.css?v=2">
   <style>
     /* Layout: no celular, uma coluna; no desktop, hero em duas colunas, texto + lateral fixa e galeria em 3 colunas. */
-    main.pg-main.pg-wide { width: min(1180px, 100% - 32px); }
+    @media (min-width: 761px) { main.pg-main.pg-wide { width: calc(100% - 2 * clamp(24px, 4vw, 96px)); } }
     .aw-hero { display: grid; gap: 32px; padding-bottom: 40px; margin-bottom: 40px; border-bottom: 1px solid var(--glass-border); }
     .aw-hero h1 { font-size: clamp(2rem, 4.2vw, 3.25rem); line-height: 1.08; letter-spacing: -0.02em; font-weight: 600; color: var(--text-primary); margin: 0 0 16px; text-wrap: balance; }
     .aw-eyebrow { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--accent); margin: 0 0 16px; letter-spacing: 0.02em; }
@@ -100,13 +100,13 @@
     .aw-facts dt { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 4px; font-weight: 400; }
     .aw-facts dd { margin: 0; color: var(--text-primary); font-weight: 500; line-height: 1.35; }
     .aw-body { display: grid; gap: 40px; }
-    .aw-body .article-body { min-width: 0; max-width: 68ch; }
+    .aw-body .article-body { min-width: 0; }
     .aw-body .article-body h3:first-child { margin-top: 0; }
     .aw-side { display: grid; gap: 16px; align-content: start; }
     .pg-fig { margin: 0; }
     .pg-fig img, .pg-fig video { width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--glass-border); display: block; background: #000; }
     .pg-fig figcaption { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--text-muted); margin-top: 10px; }
-    .aw-side .pg-fig video { max-width: 380px; margin-inline: auto; }
+    .aw-side .pg-fig video { max-width: 420px; margin-inline: auto; }
     .aw-link { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px; border: 1px solid var(--glass-border); border-radius: 12px; color: var(--text-primary); text-decoration: none; background: var(--surface); }
     .aw-link:hover { border-color: var(--accent); }
     .aw-link span { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--text-muted); display: block; }
@@ -116,7 +116,7 @@
     @media (min-width: 720px) { .aw-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
     @media (min-width: 960px) {
       .aw-hero { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); align-items: center; gap: 56px; }
-      .aw-body { grid-template-columns: minmax(0, 1fr) 340px; gap: 64px; align-items: start; }
+      .aw-body { grid-template-columns: minmax(0, 1fr) minmax(340px, 0.45fr); gap: clamp(48px, 5vw, 120px); align-items: start; }
       .aw-side { position: sticky; top: 88px; }
     }
     @media (max-width: 420px) { .aw-facts { grid-template-columns: 1fr; } }
