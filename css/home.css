@@ -286,3 +286,20 @@ footer.foot { border-top: 1px solid var(--line); padding: 48px 0 40px; margin-to
   *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
   .rv { opacity: 1; transform: none; }
 }
+
+/* ---- desktop fluido: o conteúdo acompanha toda a largura da tela ---- */
+@media (min-width: 761px) {
+  .wrap { width: calc(100% - 2 * clamp(24px, 4vw, 96px)); }
+}
+@media (min-width: 1440px) {
+  html { font-size: 106.25%; }
+  .posts { grid-template-columns: repeat(4, 1fr); }
+  .gallery { columns: 5; }
+  .hero-grid { gap: clamp(64px, 6vw, 140px); }
+}
+@media (min-width: 1920px) {
+  html { font-size: 112.5%; }
+}
+@media (min-width: 981px) {
+  .photo img { max-height: calc(100vh - var(--nav-h) - 96px); }
+}
