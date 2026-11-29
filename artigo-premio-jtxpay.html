@@ -87,13 +87,39 @@
   <link rel="stylesheet" href="css/site.css">
   <link rel="stylesheet" href="css/pages.css">
   <style>
-    .pg-fig { margin: 32px 0; }
+    /* Layout: no celular, uma coluna; no desktop, hero em duas colunas, texto + lateral fixa e galeria em 3 colunas. */
+    main.pg-main.pg-wide { width: min(1180px, 100% - 32px); }
+    .aw-hero { display: grid; gap: 32px; padding-bottom: 40px; margin-bottom: 40px; border-bottom: 1px solid var(--glass-border); }
+    .aw-hero h1 { font-size: clamp(2rem, 4.2vw, 3.25rem); line-height: 1.08; letter-spacing: -0.02em; font-weight: 600; color: var(--text-primary); margin: 0 0 16px; text-wrap: balance; }
+    .aw-eyebrow { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--accent); margin: 0 0 16px; letter-spacing: 0.02em; }
+    .aw-lede { font-size: 1.25rem; line-height: 1.6; color: var(--text-primary); margin: 24px 0 0; max-width: 60ch; }
+    .aw-hero-img { margin: 0; }
+    .aw-hero-img img { width: 100%; height: auto; display: block; border-radius: 16px; border: 1px solid var(--glass-border); aspect-ratio: 1 / 1; object-fit: cover; object-position: center 30%; }
+    .aw-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--glass-border); border: 1px solid var(--glass-border); border-radius: 12px; overflow: hidden; margin: 28px 0 0; }
+    .aw-facts div { background: var(--bg-gradient-start); padding: 14px 16px; min-width: 0; }
+    .aw-facts dt { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 4px; font-weight: 400; }
+    .aw-facts dd { margin: 0; color: var(--text-primary); font-weight: 500; line-height: 1.35; }
+    .aw-body { display: grid; gap: 40px; }
+    .aw-body .article-body { min-width: 0; max-width: 68ch; }
+    .aw-body .article-body h3:first-child { margin-top: 0; }
+    .aw-side { display: grid; gap: 16px; align-content: start; }
+    .pg-fig { margin: 0; }
     .pg-fig img, .pg-fig video { width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--glass-border); display: block; background: #000; }
     .pg-fig figcaption { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--text-muted); margin-top: 10px; }
-    .pg-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 32px 0; }
-    .pg-duo .pg-fig { margin: 0; }
-    .pg-fig.narrow { max-width: 420px; margin-inline: auto; }
-    @media (max-width: 600px) { .pg-duo { grid-template-columns: 1fr; } }
+    .aw-side .pg-fig video { max-width: 380px; margin-inline: auto; }
+    .aw-link { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px; border: 1px solid var(--glass-border); border-radius: 12px; color: var(--text-primary); text-decoration: none; background: var(--surface); }
+    .aw-link:hover { border-color: var(--accent); }
+    .aw-link span { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--text-muted); display: block; }
+    .aw-link b { color: var(--accent); font-weight: 500; }
+    .aw-gallery { display: grid; gap: 16px; margin-top: 56px; }
+    .aw-gallery img { aspect-ratio: 3 / 4; object-fit: cover; }
+    @media (min-width: 720px) { .aw-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (min-width: 960px) {
+      .aw-hero { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); align-items: center; gap: 56px; }
+      .aw-body { grid-template-columns: minmax(0, 1fr) 340px; gap: 64px; align-items: start; }
+      .aw-side { position: sticky; top: 88px; }
+    }
+    @media (max-width: 420px) { .aw-facts { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -107,58 +133,71 @@
       </nav>
     </div>
   </header>
-  <main class="pg-main" id="conteudo">
+  <main class="pg-main pg-wide" id="conteudo">
     <article class="pg-article">
-      <header class="text-center mb-5">
-        <h1>JTX Pay é eleito a Melhor Plataforma de Pagamentos no Melhores do Ano 2026</h1>
-        <p class="pg-meta">Publicado em 29 de Novembro de 2026</p>
-      </header>
-      <div class="article-body">
-        <p>Na noite da última sexta-feira, 27 de novembro, o JTX Pay recebeu o troféu de <strong>Plataforma de Pagamentos</strong> no prêmio <strong>Melhores do Ano Regional Notícias, Itararé 2026</strong>. Subi ao palco ao lado do meu companheiro de trabalho Marcos Belantoni para receber o prêmio em nome da equipe de T.I. e Programação da Junitex.</p>
-
-        <figure class="pg-fig">
-          <img src="img/premio-jtxpay-palco.jpg" alt="Willian Soares e Marcos Belantoni recebem o troféu no palco, com o logotipo do JTX Pay no telão ao fundo." width="1200" height="1599" loading="lazy" decoding="async">
+      <header class="aw-hero">
+        <div>
+          <p class="aw-eyebrow">Conquistas · Melhores do Ano 2026</p>
+          <h1>JTX Pay é eleito a Melhor Plataforma de Pagamentos no Melhores do Ano 2026</h1>
+          <p class="pg-meta">Publicado em 29 de Novembro de 2026</p>
+          <p class="aw-lede">Na noite da última sexta-feira, 27 de novembro, o JTX Pay recebeu o troféu de <strong>Plataforma de Pagamentos</strong> no prêmio <strong>Melhores do Ano Regional Notícias, Itararé 2026</strong>. Subi ao palco ao lado do meu companheiro de trabalho Marcos Belantoni para receber o prêmio em nome da equipe de T.I. e Programação da Junitex.</p>
+          <dl class="aw-facts">
+            <div><dt>Prêmio</dt><dd>Melhores do Ano Regional Notícias</dd></div>
+            <div><dt>Categoria</dt><dd>Plataforma de Pagamentos</dd></div>
+            <div><dt>Data e local</dt><dd>27/11/2026, Itararé/SP</dd></div>
+            <div><dt>Equipe</dt><dd>Willian Soares e Marcos Belantoni</dd></div>
+          </dl>
+        </div>
+        <figure class="pg-fig aw-hero-img">
+          <img src="img/premio-jtxpay-palco.jpg" alt="Willian Soares e Marcos Belantoni recebem o troféu no palco, com o logotipo do JTX Pay no telão ao fundo." width="1200" height="1599" decoding="async" fetchpriority="high">
           <figcaption>Entrega do troféu, com o JTX Pay no telão.</figcaption>
         </figure>
+      </header>
 
-        <h3>O que é o JTX Pay</h3>
-        <p>O JTX Pay é o portal de pagamentos do crediário próprio da Junitex, rede de lojas de departamento nascida em Itararé, com mais de 30 anos de história e 19 lojas entre São Paulo e Paraná. Pelo <a href="https://jtxpay.com.br" target="_blank" rel="noopener noreferrer">jtxpay.com.br</a>, o cliente paga as parcelas do crediário pela internet, a qualquer hora, sem precisar ir até uma loja.</p>
-        <ul>
-          <li><strong>Acesso simples:</strong> o cliente se identifica pelo CPF ou CNPJ e recebe um código de acesso no WhatsApp cadastrado.</li>
-          <li><strong>Rapidez:</strong> o pagamento online leva menos de 1 minuto.</li>
-          <li><strong>Toda a rede:</strong> vale para o crediário de todas as lojas Junitex.</li>
-        </ul>
+      <div class="aw-body">
+        <div class="article-body">
+          <h3>O que é o JTX Pay</h3>
+          <p>O JTX Pay é o portal de pagamentos do crediário próprio da Junitex, rede de lojas de departamento nascida em Itararé, com mais de 30 anos de história e 19 lojas entre São Paulo e Paraná. Pelo <a href="https://jtxpay.com.br" target="_blank" rel="noopener noreferrer">jtxpay.com.br</a>, o cliente paga as parcelas do crediário pela internet, a qualquer hora, sem precisar ir até uma loja.</p>
+          <ul>
+            <li><strong>Acesso simples:</strong> o cliente se identifica pelo CPF ou CNPJ e recebe um código de acesso no WhatsApp cadastrado.</li>
+            <li><strong>Rapidez:</strong> o pagamento online leva menos de 1 minuto.</li>
+            <li><strong>Toda a rede:</strong> vale para o crediário de todas as lojas Junitex.</li>
+          </ul>
 
-        <div class="pg-duo">
-          <figure class="pg-fig">
-            <img src="img/premio-jtxpay-trofeu.jpg" alt="Troféu Melhores do Ano Regional Notícias Itararé 2026, com a placa Plataforma de Pagamentos JTXPAY." width="900" height="1200" loading="lazy" decoding="async">
-            <figcaption>O troféu da categoria Plataforma de Pagamentos.</figcaption>
-          </figure>
-          <figure class="pg-fig">
-            <img src="img/premio-jtxpay-dupla.jpg" alt="Marcos Belantoni e Willian Soares segurando juntos o troféu." width="900" height="1200" loading="lazy" decoding="async">
-            <figcaption>Marcos Belantoni e eu com o troféu.</figcaption>
-          </figure>
+          <h3>Feito em casa</h3>
+          <p>O JTX Pay foi desenvolvido internamente por mim e pelo Marcos, dentro da equipe de T.I. e Programação da Junitex. A proposta foi tirar uma tarefa do caminho do cliente: em vez de se deslocar até a loja para pagar a parcela, ele resolve tudo pelo celular. O resultado foi um projeto que otimizou tempo e trouxe facilidade para o cliente Junitex, como destacou a própria empresa ao celebrar a conquista.</p>
+
+          <h3>Obrigado</h3>
+          <p>Ver um sistema que construímos no dia a dia ser reconhecido pela região é muito gratificante. Agradeço ao Regional Notícias pela premiação, à Junitex pela confiança e, principalmente, aos clientes que usam o JTX Pay todos os dias. Esse troféu é de toda a equipe.</p>
         </div>
 
-        <h3>Feito em casa</h3>
-        <p>O JTX Pay foi desenvolvido internamente por mim e pelo Marcos, dentro da equipe de T.I. e Programação da Junitex. A proposta foi tirar uma tarefa do caminho do cliente: em vez de se deslocar até a loja para pagar a parcela, ele resolve tudo pelo celular. O resultado foi um projeto que otimizou tempo e trouxe facilidade para o cliente Junitex, como destacou a própria empresa ao celebrar a conquista.</p>
+        <aside class="aw-side" aria-label="Vídeo e link do JTX Pay">
+          <figure class="pg-fig">
+            <video controls playsinline preload="none" poster="img/premio-jtxpay-poster.jpg" width="540" height="960">
+              <source src="img/premio-jtxpay.mp4" type="video/mp4">
+              Seu navegador não reproduz vídeos. <a href="img/premio-jtxpay.mp4">Baixe o vídeo</a>.
+            </video>
+            <figcaption>O momento da premiação.</figcaption>
+          </figure>
+          <a class="aw-link" href="https://jtxpay.com.br" target="_blank" rel="noopener noreferrer"><div><span>Conheça a plataforma</span>jtxpay.com.br</div><b aria-hidden="true">↗</b></a>
+        </aside>
+      </div>
 
-        <figure class="pg-fig narrow">
-          <video controls playsinline preload="none" poster="img/premio-jtxpay-poster.jpg" width="540" height="960">
-            <source src="img/premio-jtxpay.mp4" type="video/mp4">
-            Seu navegador não reproduz vídeos. <a href="img/premio-jtxpay.mp4">Baixe o vídeo</a>.
-          </video>
-          <figcaption>O momento da premiação.</figcaption>
+      <div class="aw-gallery">
+        <figure class="pg-fig">
+          <img src="img/premio-jtxpay-trofeu.jpg" alt="Troféu Melhores do Ano Regional Notícias Itararé 2026, com a placa Plataforma de Pagamentos JTXPAY." width="900" height="1200" loading="lazy" decoding="async">
+          <figcaption>O troféu da categoria Plataforma de Pagamentos.</figcaption>
         </figure>
-
-        <h3>Obrigado</h3>
-        <p>Ver um sistema que construímos no dia a dia ser reconhecido pela região é muito gratificante. Agradeço ao Regional Notícias pela premiação, à Junitex pela confiança e, principalmente, aos clientes que usam o JTX Pay todos os dias. Esse troféu é de toda a equipe.</p>
-
+        <figure class="pg-fig">
+          <img src="img/premio-jtxpay-dupla.jpg" alt="Marcos Belantoni e Willian Soares segurando juntos o troféu." width="900" height="1200" loading="lazy" decoding="async">
+          <figcaption>Marcos Belantoni e eu com o troféu.</figcaption>
+        </figure>
         <figure class="pg-fig">
           <img src="img/premio-jtxpay-entrega.jpg" alt="Willian Soares e Marcos Belantoni no palco com os apresentadores da premiação." width="1000" height="1333" loading="lazy" decoding="async">
-          <figcaption>Melhores do Ano Regional Notícias, Itararé 2026.</figcaption>
+          <figcaption>No palco, com os apresentadores.</figcaption>
         </figure>
       </div>
+
       <div class="pg-end">
         <a href="index.html#artigos" class="btn btn-outline-light">Voltar aos artigos</a>
         <p>Quer algo assim na sua empresa? <a href="index.html#contato">Peça um orçamento</a></p>
