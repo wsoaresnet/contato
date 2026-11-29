@@ -133,6 +133,9 @@ section.block { padding: 96px 0; }
 .case a.more:hover { color: var(--accent); }
 .case a.more svg { width: 16px; height: 16px; flex: none; transition: transform 0.15s var(--ease); }
 .case a.more:hover svg { transform: translateX(3px); }
+.case.featured { grid-column: 1 / -1; flex-direction: row; }
+.case.featured img { flex: 0 0 50%; width: 50%; aspect-ratio: auto; align-self: stretch; height: auto; object-position: center 30%; }
+.case-badge { align-self: flex-start; font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.04em; color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 4px 10px; }
 
 /* resultados */
 .results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
@@ -254,6 +257,8 @@ footer.foot { border-top: 1px solid var(--line); padding: 48px 0 40px; margin-to
   .svc-row .btn { grid-column: 2; justify-self: start; }
   .svc-row p { grid-column: 2; }
   .cases { grid-template-columns: 1fr; }
+  .case.featured { flex-direction: column; }
+  .case.featured img { flex: none; width: 100%; aspect-ratio: 16 / 9; }
   .results { grid-template-columns: repeat(2, 1fr); }
   .posts { grid-template-columns: repeat(2, 1fr); }
   .gallery { columns: 3; }
